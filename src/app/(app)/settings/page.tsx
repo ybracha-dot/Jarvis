@@ -5,6 +5,7 @@ import { api, useQuery, useAction } from "@/components/api";
 import { Button, Card, Badge, Mono, SectionTitle, Spinner, ErrorBox, Notice, Field, inputCls, cx } from "@/components/ui";
 import { fmtDateTime } from "@/lib/time";
 import { BriefSettings } from "@/components/BriefSettings";
+import { ReachCard } from "@/components/ReachCard";
 import { Appearance } from "@/components/Appearance";
 
 export default function SettingsPage() {
@@ -25,6 +26,7 @@ export default function SettingsPage() {
     <section><SectionTitle>Appearance</SectionTitle><Card className="p-4 space-y-2"><Appearance /><p className="text-[13px] text-muted">System follows your Mac or iPhone. Light or Dark is remembered on this device.</p></Card></section>
     <section><SectionTitle>Workspace</SectionTitle><Card className="p-4 text-sm space-y-1"><p><Badge tone={demo ? "amber" : "accent"}>{demo ? "Example" : "Private"}</Badge> <span className="ml-1">{sess.data.label}</span></p><p className="text-muted">Data folder: <Mono className="break-all">{sess.data.dataDir}</Mono>. The example and private workspaces use separate folders and databases.</p></Card></section>
     {!demo && <BriefSettings />}
+    <ReachCard />
     <section><SectionTitle>Schedule</SectionTitle><Card className="p-4 space-y-3">
       {s && <p className="text-sm" data-testid="scheduler-message">{s.message}</p>}
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-[var(--color-accent)]" checked={f.enabled} onChange={(e) => setF({ ...f, enabled: e.target.checked })} />Run scheduled checks{!demo && " (off by default for a private workspace)"}</label>

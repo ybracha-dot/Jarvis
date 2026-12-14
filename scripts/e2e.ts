@@ -1472,6 +1472,29 @@ async function checkSampleButton(browser: Browser) {
   ok((await pp.getByTestId("load-sample").count()) === 0, "in the private workspace the example-data button is never offered"); await ctx.close();
 }
 
+/** Reaching you away from the desk: the plan, the briefing a phone voice would need, and filing what you said (invented; nothing is placed or sent). */
+async function journeyReach(browser: Browser) {
+  step("Reach: three rungs, the call briefing, and a call transcript filed through the normal path");
+  await post("/demo/reset", { confirm: "RESET DEMO" });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } }); const p = await ctx.newPage(); watch(p, "reach");
+  await p.goto(base + "/settings"); await p.getByTestId("reach-card").waitFor();
+  ok(/Calls are off/.test(await p.getByTestId("reach-status").innerText()) && /No calling service is connected/.test(await p.getByTestId("reach-status").innerText()), "calls are off by default and the page says no calling service is connected");
+  await p.getByTestId("reach-enable").click(); await p.getByTestId("reach-status").getByText(/no calling service is connected, so nothing is placed/).waitFor({ timeout: 10000 });
+  ok(true, "turning calls on still says nothing is placed");
+  ok((await p.getByTestId("reach-item").count()) >= 1 && (await p.getByTestId("reach-item").first().getAttribute("data-rung")) !== null, "every deadline shows the rung it has reached, with a reason");
+  await p.getByTestId("reach-mode").selectOption("morning"); await p.getByTestId("reach-packet").click(); await p.getByTestId("reach-packet-text").waitFor();
+  const k = await p.getByTestId("reach-packet-text").innerText(); ok(/calling ONE person/.test(k) && /cannot open files, email or the internet/.test(k) && /Never say anything was sent, submitted, paid or deleted/.test(k) && /by a tap in Jarvis, never by voice/.test(k), "the briefing is self-contained and forbids claiming anything was sent or done by voice");
+  await p.getByTestId("reach-transcript").fill("Jarvis: Anything else?\nMe: I owe the TAMID team three pitch angles by Thursday. Please email Dana the revised budget.");
+  await p.getByTestId("reach-file").click(); await p.getByTestId("reach-filed").waitFor({ timeout: 15000 });
+  const f = await p.getByTestId("reach-filed").innerText(); ok(/Promise:.*pitch angles/.test(f) && /Needs your tap:.*email Dana/.test(f) && !/Anything else/.test(f), "your promise is filed, the email request waits for a tap, and the voice's words are ignored");
+  await shot(p, "80-reach-laptop.png", true);
+  const axePath = createRequire(import.meta.url).resolve("axe-core"); await p.addScriptTag({ path: axePath }); const res: any = await p.evaluate(async () => (window as any).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] })); const bad = res.violations.filter((v: any) => ["serious", "critical"].includes(v.impact));
+  for (const v of bad) console.log(`    axe ${v.impact} ${v.id}: ${v.nodes.slice(0, 2).map((n: any) => n.target.join(" ")).join(" | ")}`);
+  ok(bad.length === 0, "the reach card has no serious or critical axe violations");
+  ok(((await (await fetch(`${base}/api/office`)).json()).modelCalls ?? 0) === 0, "no model was called");
+  await ctx.close();
+}
+
 const FAKE_SPEECH = `(() => {
   const spoken = []; let cancels = 0; window.__spoken = spoken; window.__cancels = () => cancels;
   const voices = [{ name: "Alex", lang: "en-US", localService: true, voiceURI: "Alex" }, { name: "Daniel", lang: "en-GB", localService: true, voiceURI: "Daniel" }, { name: "Serena", lang: "en-GB", localService: true, voiceURI: "Serena" }];
@@ -1713,6 +1736,7 @@ async function main() {
     else if (only === "blackboard") { await journeyBlackboard(browser); }
     else if (only === "brief") { await journeyBrief(browser); }
     else if (only === "share") { await journeyShare(browser); }
+    else if (only === "reach") { await journeyReach(browser); }
     else if (only === "detach") { const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const pg = await c.newPage(); watch(pg, "assistant"); await journeyDetach(pg, browser); await c.close(); }
     else if (only === "thread") { await journeyThread(browser); }
     else if (only === "assistant+thread") { const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); watch(p, "assistant"); await journeyAssistant(p, browser); await journeyThread(browser); await c.close(); }
@@ -1744,6 +1768,7 @@ async function main() {
     await desktop.close();
     await journeyMobile(browser);
     await journeyA11y(browser);
+    await journeyReach(browser);
     await journeyShare(browser);
     await journeyBrief(browser);        // last: it erases the private workspace to start from nothing
     }

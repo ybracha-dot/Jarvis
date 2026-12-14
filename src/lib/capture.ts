@@ -13,10 +13,10 @@ import { recordSourceStatus } from "./ingest";
 import { resolveWeekday, findDates } from "./extract";
 import { localDate } from "./time";
 
-export const SOURCE_KINDS = ["claude-chat", "claude-project", "claude-export", "paste", "mcp", "gmail", "whatsapp-business", "whatsapp-forward", "apple-messages-forward", "import"] as const;
+export const SOURCE_KINDS = ["claude-chat", "claude-project", "claude-export", "paste", "mcp", "gmail", "whatsapp-business", "whatsapp-forward", "apple-messages-forward", "import", "phone-call"] as const;
 export const SOURCE_LABELS: Record<string, string> = {
   "claude-chat": "Ordinary Claude chat (explicit 'Remember for Jarvis')", "claude-project": "Claude Project (opted in)", "claude-export": "Claude conversation export (selected)", paste: "Pasted into Jarvis",
-  mcp: "Connector (save_to_jarvis)", gmail: "Gmail (selected labels)", "whatsapp-business": "WhatsApp Business webhook", "whatsapp-forward": "WhatsApp (forwarded by you)", "apple-messages-forward": "Apple Messages (forwarded by you)", import: "File import",
+  mcp: "Connector (save_to_jarvis)", gmail: "Gmail (selected labels)", "whatsapp-business": "WhatsApp Business webhook", "whatsapp-forward": "WhatsApp (forwarded by you)", "apple-messages-forward": "Apple Messages (forwarded by you)", import: "File import", "phone-call": "A phone call transcript (pasted by you)",
 };
 
 export const CaptureInput = z.object({

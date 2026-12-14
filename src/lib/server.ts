@@ -10,6 +10,7 @@ import { listCommitments, createCommitment, prepareFollowUp, simulateEvent, reso
 import { forMinutes, saveCheckpoint, CheckpointInput, latestCheckpoint } from "./resume";
 import * as mem from "./memory";
 import { listSkills, teach, rollback, promoteCandidate, generateBrief } from "./skills";
+import { reachPlan, saveReachSettings, callPacket, ingestCallTranscript } from "./reach";
 import { approveWording, declineWording, WORDING_SKILL } from "./wording-skill";
 import { startCouncil, getCouncil, cancelCouncil, listCouncil, PRESETS, SAMPLE_DRAFT, SAMPLE_SOURCES, SAMPLE_RUBRIC } from "./council";
 import { Router, routerStatus, RouterError } from "./router";
@@ -224,6 +225,10 @@ on("POST", "/brief/coverage", (c, r) => { const b = r.json(z.object({ day: z.str
 on("POST", "/brief/wording/approve", (c, r) => { const o = approveWording(c, r.json(z.object({ version: z.number().int() }).strict()).version); const out = briefNow(c); return { ...o, ...out, brief: briefToday(c, schedulerStatus(c)) }; });
 on("POST", "/brief/wording/decline", (c, r) => ({ ...declineWording(c, r.json(z.object({ version: z.number().int() }).strict()).version), brief: briefToday(c, schedulerStatus(c)) }));
 on("POST", "/brief/wording/rollback", (c) => { const o = rollback(c, WORDING_SKILL); const out = briefNow(c); return { ...o, ...out, brief: briefToday(c, schedulerStatus(c)) }; });
+on("GET", "/reach", (c) => reachPlan(c));
+on("POST", "/reach/settings", (c, r) => { saveReachSettings(c, r.json(z.object({ callsEnabled: z.boolean().optional(), maxCallsPerDay: z.number().optional(), leadHours: z.number().optional() }).strict())); return reachPlan(c); });
+on("POST", "/reach/packet", (c, r) => callPacket(c, r.json(z.object({ mode: z.enum(["alarm", "morning"]).optional(), keys: z.array(z.string().max(120)).max(5).optional() }).strict())));
+on("POST", "/reach/transcript", (c, r) => ingestCallTranscript(c, r.json(z.object({ text: z.string().min(10).max(40000) }).strict()).text));
 on("GET", "/brief/config", (c) => getBriefConfig(c));
 on("POST", "/brief/config", (c, r) => saveBriefConfig(c, r.json(z.any())));
 on("GET", "/sharing", (c) => sharingState(c));
