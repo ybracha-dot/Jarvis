@@ -1,0 +1,4 @@
+{
+  "description": "Jarvis Today: a band above the prompt and a /jarvis pane",
+  "modules": ["./register.js"]
+}

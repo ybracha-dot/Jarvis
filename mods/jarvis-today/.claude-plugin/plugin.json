@@ -1,0 +1,6 @@
+{
+  "name": "jarvis-today",
+  "version": "0.1.0",
+  "description": "Shows your next Jarvis deadline above the Claude Code prompt, and a /jarvis pane with what is due, what needs a decision and what needs checking. Read-only, local only.",
+  "author": { "name": "Jarvis" }
+}
