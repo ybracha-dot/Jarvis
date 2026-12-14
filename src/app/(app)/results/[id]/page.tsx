@@ -7,6 +7,7 @@ import { api, useQuery, useAction } from "@/components/api";
 import { Button, Card, Badge, Mono, SectionTitle, Spinner, ErrorBox, Notice, Field, inputCls, cx } from "@/components/ui";
 import { AskPanel } from "@/components/AskPanel";
 import { fmtDateTime } from "@/lib/time";
+import { aiTells } from "@/lib/plain-writing";
 
 const KIND: Record<string, string> = { draft: "Draft", brief: "Brief", answer: "Answer" };
 const MODE: Record<string, { label: string; tone: "accent" | "amber" | "neutral" }> = { live: { label: "live", tone: "accent" }, imported: { label: "imported by you", tone: "neutral" }, fixture: { label: "fixture", tone: "amber" }, simulated: { label: "simulated", tone: "amber" }, unavailable: { label: "unavailable", tone: "neutral" } };
@@ -150,6 +151,19 @@ function DraftEditor({ id, draft, version }: { id: string; draft: any; version: 
       <Card className="p-4 space-y-2"><p className="text-[14px]"><b className="font-medium">To:</b> {draft.to ?? "(choose a recipient)"} <span className="text-muted">· </span><b className="font-medium">Subject:</b> {draft.subject}{draft.edited && <Badge tone="neutral" className="ml-2">edited by you</Badge>}</p>
         <textarea aria-label="Draft text" className={cx(inputCls, "min-h-44 text-[15px]")} value={text ?? draft.body} onChange={(e) => { setText(e.target.value); setSaved(false); }} data-testid="draft-text" />
         <div className="flex gap-2 flex-wrap items-center"><Button variant="primary" busy={save.busy} disabled={text === null} onClick={() => save.run()} data-testid="draft-save">Save my edits</Button><Button onClick={async () => { try { await navigator.clipboard.writeText(text ?? draft.body); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* blocked */ } }}>{copied ? "Copied" : "Copy"}</Button>{saved && <span className="text-[14px] text-accent">Saved with this version. Rebuilding the answer makes a new version and keeps this one.</span>}</div>
+        <WordingCheck text={text ?? draft.body} />
         {save.error && <ErrorBox error={save.error} />}</Card></section>
+  );
+}
+/** A wording check for the draft, not a rewrite: it points at phrases that read as machine-written and leaves every change to you. */
+function WordingCheck({ text }: { text: string }) {
+  const tells = aiTells(text);
+  return (
+    <div className="rounded-lg bg-surface2 px-3 py-2.5 text-[14px] space-y-1" data-testid="wording-check" aria-live="polite">
+      {tells.length === 0 ? <p className="text-muted">Wording check: nothing here reads as machine-written. It is an editor&apos;s checklist, not an AI detector.</p> : <>
+        <p className="font-medium">Wording check: {tells.length} phrase{tells.length === 1 ? "" : "s"} to look at</p>
+        <ul className="space-y-0.5" data-testid="wording-tells">{tells.map((t, i) => <li key={i}><b className="font-medium">“{t.phrase}”</b> <span className="text-muted">{t.why}. {t.hint}</span></li>)}</ul>
+        <p className="text-muted text-[13px]">Nothing was changed. Rewrite them in your own words, or keep them.</p></>}
+    </div>
   );
 }

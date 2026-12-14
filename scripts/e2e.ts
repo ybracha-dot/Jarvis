@@ -630,6 +630,9 @@ async function journeyDecision(page: Page, browser: Browser) {
   ok(/rules/.test(await page.getByTestId("exec-mode").innerText()), "the execution mode is labelled");
   const draft = page.getByTestId("draft-text"); await draft.waitFor();
   ok(/completed before December 20/.test(await draft.inputValue()), "the draft asks the provider to confirm completion before the deadline");
+  ok(/nothing here reads as machine-written/.test(await page.getByTestId("wording-check").innerText()), "the generated draft passes the wording check");
+  await draft.fill("I hope this email finds you well. It is important to note that we leverage a seamless process."); await page.getByTestId("wording-tells").waitFor(); const wt = await page.getByTestId("wording-check").innerText();
+  ok(/I hope this email finds you well/.test(wt) && /leverage/.test(wt) && /seamless/.test(wt) && /Nothing was changed/.test(wt) && /I hope this email finds you well/.test(await draft.inputValue()), "the wording check names each machine-sounding phrase and changes nothing in the draft");
   await draft.fill("Hi Tom, my own words about the finish date."); await page.getByTestId("draft-save").click(); await page.getByText(/Saved with this version/).waitFor();
   await page.reload(); await page.getByTestId("draft-text").waitFor(); ok(/my own words/.test(await page.getByTestId("draft-text").inputValue()), "the edited draft survives a reload");
   await shot(page, "40-decision-desktop.png");
