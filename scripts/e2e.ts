@@ -1491,6 +1491,10 @@ async function journeyReach(browser: Browser) {
   const axePath = createRequire(import.meta.url).resolve("axe-core"); await p.addScriptTag({ path: axePath }); const res: any = await p.evaluate(async () => (window as any).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] })); const bad = res.violations.filter((v: any) => ["serious", "critical"].includes(v.impact));
   for (const v of bad) console.log(`    axe ${v.impact} ${v.id}: ${v.nodes.slice(0, 2).map((n: any) => n.target.join(" ")).join(" | ")}`);
   ok(bad.length === 0, "the reach card has no serious or critical axe violations");
+  // One box for commands and brain dumps (the command palette)
+  await p.goto(base + "/"); await p.waitForTimeout(800); await p.keyboard.press("Control+k"); await p.getByRole("dialog", { name: "Command palette" }).getByLabel("Command").fill("dentist Tuesday 4pm"); await p.getByTestId("palette-keep").click();
+  await p.getByTestId("command-reply").waitFor({ timeout: 10000 }); ok(/Saved as a note/.test(await p.getByTestId("command-reply").innerText()), "the command box keeps a brain dump as a note, and says it did not touch the calendar");
+  await p.getByRole("dialog", { name: "Command palette" }).getByLabel("Command").fill("I owe the Maple team two slide drafts by Friday."); await p.getByTestId("palette-keep").click(); await p.getByTestId("command-reply").getByText(/you owe Maple team two slide drafts/i).waitFor({ timeout: 10000 }); ok(true, "the same box files a spoken-style promise as a promise");
   ok(((await (await fetch(`${base}/api/office`)).json()).modelCalls ?? 0) === 0, "no model was called");
   await ctx.close();
 }

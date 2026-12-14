@@ -257,6 +257,8 @@ function Palette({ onClose }: { onClose: () => void }) {
   ], [router, open]);
   const filtered = items.filter((i) => i.label.toLowerCase().includes(q.toLowerCase()));
   const ask = useAction(async () => { const r = await api("/command", { body: { text: q } }); setReply(r); if (r.navigate && !r.confirm) { if (r.navigate.startsWith("?")) open("capture"); else router.push(r.navigate); onClose(); } });
+  // One box for commands and for brain dumps: anything it does not match as a command can be kept, as a note or (if it says "I owe ... by ...") a promise.
+  const keep = useAction(async () => { const r = await api("/captures", { body: { text: q.trim(), sourceKind: "paste", sourceLabel: "Typed into the command box" } }); setReply({ reply: r.message ?? "Saved.", mode: "saved", intent: "kept" }); setQ(""); });
   const confirmForget = useAction(async (id: string) => { await api(`/memory/notes/${id}`, { method: "DELETE" }); setReply({ reply: "Forgotten. Removed from search, vault and exports." }); });
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center pt-[12vh] px-3" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -278,6 +280,8 @@ function Palette({ onClose }: { onClose: () => void }) {
           </div>}
           {ask.error && <div className="m-1.5"><ErrorBox error={ask.error} /></div>}
           {filtered.map((i, n) => <button key={i.label} onMouseEnter={() => setSel(n)} onClick={() => { i.run(); onClose(); }} className={cx("w-full text-left px-3 py-2 rounded-lg text-sm", n === sel ? "bg-surface2 text-fg" : "text-muted")}>{i.label}</button>)}
+          {q.trim().length >= 3 && <button onClick={() => keep.run()} data-testid="palette-keep" className="w-full text-left px-3 py-2 rounded-lg text-sm text-accent hover:bg-surface2">Keep in Jarvis: “{q}” <span className="text-[12px] text-muted">(a note, or a promise if it says “I owe … by …”; nothing is added to your calendar)</span></button>}
+          {keep.error && <div className="m-1.5"><ErrorBox error={keep.error} /></div>}
           {q.trim() && <button onClick={() => ask.run()} className="w-full text-left px-3 py-2 rounded-lg text-sm text-accent hover:bg-surface2">Ask Jarvis: “{q}” <span className="text-[12px] text-muted">(local command matcher, no model)</span></button>}
         </div>
       </div>
