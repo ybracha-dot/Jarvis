@@ -13,16 +13,16 @@ export interface PendingDecision { id: string; title: string }
 
 const W = 960, H = 640, AISLE_X = 480;
 const ZONES: Record<string, { x: number; y: number; w: number; h: number; label: string; near: "right" | "left"; rug: string }> = {
-  intake: { x: 40, y: 40, w: 352, h: 262, label: "INTAKE", near: "right", rug: "#8a5f3a" },
-  research: { x: 568, y: 40, w: 352, h: 262, label: "RESEARCH", near: "left", rug: "#6e4d6e" },
-  planning: { x: 40, y: 330, w: 352, h: 262, label: "PLANNER", near: "right", rug: "#8a5f3a" },
-  review: { x: 568, y: 330, w: 352, h: 262, label: "REVIEWER", near: "left", rug: "#4f6b66" },
+  intake: { x: 40, y: 40, w: 352, h: 262, label: "INTAKE", near: "right", rug: "#2f66a8" },
+  research: { x: 568, y: 40, w: 352, h: 262, label: "RESEARCH", near: "left", rug: "#25788f" },
+  planning: { x: 40, y: 330, w: 352, h: 262, label: "PLANNER", near: "right", rug: "#3b5fb0" },
+  review: { x: 568, y: 330, w: 352, h: 262, label: "REVIEWER", near: "left", rug: "#41568a" },
 };
 const ZONE_OF = (area: string) => (area === "decisions" ? "review" : area);
 export const DISPLAY: Record<string, string> = { supervisor: "Jarvis", intake: "Intake", research: "Research", planning: "Planner", review: "Reviewer", decisions: "Reviewer" };
 export const displayName = (area: string) => DISPLAY[area] ?? "Helper";
-const SHIRT: Record<string, string> = { supervisor: "#2f6fe0", intake: "#2fa27a", research: "#8a52d6", planning: "#e08a2f", review: "#d6527a", decisions: "#d6527a" };
-const HAIR: Record<string, string> = { supervisor: "#1c1c24", intake: "#6b3d1f", research: "#e8d38a", planning: "#a8321f", review: "#2a2a2a", decisions: "#2a2a2a" };
+const SHIRT: Record<string, string> = { supervisor: "#3b82f6", intake: "#4fb286", research: "#38bdd0", planning: "#e0b25a", review: "#e0786d", decisions: "#e0786d" };
+const HAIR: Record<string, string> = { supervisor: "#1c1c24", intake: "#5a3b24", research: "#2a3a55", planning: "#6b4a2f", review: "#2a2a2a", decisions: "#2a2a2a" };
 const SUP = { x: AISLE_X, y: 156 };           // supervisor seat (feet)
 const YOU = { x: AISLE_X, y: 500 };           // your desk
 const DOOR = { x: AISLE_X, y: 612 };
@@ -114,14 +114,14 @@ function Arrow({ pts, big }: { pts: Pt[]; big: boolean }) {
   return <g transform={`translate(${b.x} ${b.y}) rotate(${ang}) scale(${k})`}><path d="M-16 -11 L4 0 L-16 11 Z" fill="#67d4ff" stroke="#0a1228" strokeWidth="2.5" strokeLinejoin="round" /></g>;
 }
 function Plant({ x, y }: { x: number; y: number }) {
-  return <g shapeRendering="crispEdges"><rect x={x - 9} y={y} width="18" height="14" fill="#a0603a" /><rect x={x - 9} y={y} width="18" height="3" fill="#c07848" /><rect x={x - 12} y={y - 14} width="8" height="14" fill="#2f8a4a" /><rect x={x - 4} y={y - 22} width="9" height="22" fill="#3fa85c" /><rect x={x + 4} y={y - 12} width="8" height="12" fill="#2f8a4a" /></g>;
+  return <g shapeRendering="crispEdges"><rect x={x - 9} y={y} width="18" height="14" fill="#3d5680" /><rect x={x - 9} y={y} width="18" height="3" fill="#5873a3" /><rect x={x - 12} y={y - 14} width="8" height="14" fill="#2f8a4a" /><rect x={x - 4} y={y - 22} width="9" height="22" fill="#3fa85c" /><rect x={x + 4} y={y - 12} width="8" height="12" fill="#2f8a4a" /></g>;
 }
-function DeskBack({ x, y }: { x: number; y: number }) { return <g shapeRendering="crispEdges"><rect x={x - 17} y={y - 34} width="34" height="30" fill="#2a3350" /><rect x={x - 17} y={y - 34} width="34" height="4" fill="#3a4568" /></g>; }  // chair back
+function DeskBack({ x, y }: { x: number; y: number }) { return <g shapeRendering="crispEdges"><rect x={x - 17} y={y - 34} width="34" height="30" fill="#24365a" /><rect x={x - 17} y={y - 34} width="34" height="4" fill="#355087" /></g>; }  // chair back
 function DeskFront({ x, y, label, sub, glow, tone, selected }: { x: number; y: number; label: string; sub: string; glow: boolean; tone: string; selected: boolean }) {
   return (
     <g shapeRendering="crispEdges">
-      <rect x={x - 58} y={y} width="116" height="10" fill="#d9b68a" /><rect x={x - 58} y={y + 10} width="116" height="40" fill="#8d6a46" />
-      <rect x={x - 54} y={y + 2} width="8" height="3" fill="#e8cfa8" opacity="0.8" />
+      <rect x={x - 58} y={y} width="116" height="10" fill="#c9d8ee" /><rect x={x - 58} y={y + 10} width="116" height="40" fill="#4d6791" />
+      <rect x={x - 54} y={y + 2} width="8" height="3" fill="#e8f1ff" opacity="0.8" />
       {/* monitor and keyboard on the desk top */}
       <rect x={x - 52} y={y - 16} width="30" height="20" fill="#1b2433" /><rect x={x - 49} y={y - 13} width="24" height="13" fill={glow ? "#39c0f0" : "#2a3d52"} />{glow && <rect x={x - 46} y={y - 10} width="12" height="2" fill="#bdeaff" />}
       <rect x={x - 17} y={y + 2} width="34" height="5" fill="#3b4455" /><rect x={x + 30} y={y - 4} width="8" height="9" fill="#f4f1e8" /><rect x={x + 38} y={y - 2} width="3" height="5" fill="#f4f1e8" />
@@ -203,15 +203,15 @@ export function OfficeScene({ jobs, pendingDecisions, selected, onSelect, onOpen
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" role="group" aria-label="The Jarvis office. Cyan lines show who assigned work, nameplates say who is working, and amber question bubbles show who needs you. The same workers are listed below." data-testid="office-scene">
       <defs>
-        <pattern id="planks" width="64" height="24" patternUnits="userSpaceOnUse"><rect width="64" height="24" fill="#d08a4c" /><rect width="64" height="2" fill="#a86333" /><rect x="0" y="12" width="64" height="12" fill="#d99556" /><rect x="31" y="12" width="2" height="12" fill="#a86333" /><rect x="15" y="0" width="2" height="12" fill="#a86333" /><rect y="12" width="64" height="2" fill="#a86333" /></pattern>
+        <pattern id="planks" width="64" height="24" patternUnits="userSpaceOnUse"><rect width="64" height="24" fill="#1d3558" /><rect width="64" height="2" fill="#162a47" /><rect x="0" y="12" width="64" height="12" fill="#21406a" /><rect x="31" y="12" width="2" height="12" fill="#162a47" /><rect x="15" y="0" width="2" height="12" fill="#162a47" /><rect y="12" width="64" height="2" fill="#162a47" /></pattern>
       </defs>
-      <rect width={W} height={H} fill="#13244d" />
+      <rect width={W} height={H} fill="#081326" />
       <rect x="20" y="20" width={W - 40} height={H - 40} fill="url(#planks)" stroke="#0a1228" strokeWidth="4" />
       <rect x="20" y="20" width={W - 40} height="12" fill="#1c346e" /><rect x="20" y="20" width="12" height={H - 40} fill="#1c346e" /><rect x={W - 32} y="20" width="12" height={H - 40} fill="#1c346e" /><rect x="20" y={H - 32} width={W - 40} height="12" fill="#1c346e" />
-      <rect x={DOOR.x - 40} y={H - 34} width="80" height="16" fill="#3a2a1a" /><rect x={DOOR.x - 40} y={H - 34} width="80" height="4" fill="#6a4a2a" />
+      <rect x={DOOR.x - 40} y={H - 34} width="80" height="16" fill="#14233d" /><rect x={DOOR.x - 40} y={H - 34} width="80" height="4" fill="#3b5a8a" />
       <text x={DOOR.x} y={H - 5} textAnchor="middle" fill="#8fa6d8" fontSize="11" letterSpacing="3" fontFamily="var(--font-geist-mono), monospace">DOOR</text>
       {/* center aisle */}
-      <rect x={AISLE_X - 76} y="34" width="152" height={H - 70} fill="#344f9a" opacity="0.55" /><rect x={AISLE_X - 76} y="34" width="4" height={H - 70} fill="#0f1d44" opacity="0.6" /><rect x={AISLE_X + 72} y="34" width="4" height={H - 70} fill="#0f1d44" opacity="0.6" />
+      <rect x={AISLE_X - 76} y="34" width="152" height={H - 70} fill="#2a56a6" opacity="0.5" /><rect x={AISLE_X - 76} y="34" width="4" height={H - 70} fill="#0f1d44" opacity="0.6" /><rect x={AISLE_X + 72} y="34" width="4" height={H - 70} fill="#0f1d44" opacity="0.6" />
       {Object.entries(ZONES).map(([k, z]) => (
         <g key={k}>
           <rect x={z.x} y={z.y} width={z.w} height={z.h} rx="4" fill={z.rug} opacity="0.32" />
@@ -238,7 +238,7 @@ export function OfficeScene({ jobs, pendingDecisions, selected, onSelect, onOpen
       {supJob && <rect x={SUP.x - 34} y={SUP.y - 60} width="68" height="64" fill="transparent" tabIndex={0} role="button" aria-label="Open the supervisor" data-testid="office-supervisor" style={{ cursor: "pointer" }} onClick={() => onSelect(supJob.j.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(supJob.j.id))} />}
       {/* your desk */}
       <g data-testid="you-desk">
-        <rect x={YOU.x - 66} y={YOU.y} width="132" height="10" fill="#d9b68a" /><rect x={YOU.x - 66} y={YOU.y + 10} width="132" height="36" fill="#8d6a46" />
+        <rect x={YOU.x - 66} y={YOU.y} width="132" height="10" fill="#c9d8ee" /><rect x={YOU.x - 66} y={YOU.y + 10} width="132" height="36" fill="#4d6791" />
         <rect x={YOU.x - 60} y={YOU.y + 14} width="120" height="28" rx="2" fill={youCount ? "#3a2a08" : "#0b1630"} stroke={youCount ? "#f3b24b" : "#4d6fb8"} strokeWidth="2.5" />
         <text x={YOU.x} y={YOU.y + 27} textAnchor="middle" fill="#f6f1e6" fontSize="14" fontWeight="700" letterSpacing="1" fontFamily="var(--font-geist-sans), system-ui, sans-serif">YOU</text>
         <text x={YOU.x} y={YOU.y + 40} textAnchor="middle" fill={youCount ? "#ffd78a" : "#bcd0ee"} fontSize="12" fontFamily="var(--font-geist-sans), system-ui, sans-serif">{youCount ? `${youCount} waiting` : "nothing waiting"}</text>

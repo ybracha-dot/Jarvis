@@ -9,8 +9,8 @@ import { displayName } from "@/components/OfficeScene";
 import { AskPanel } from "@/components/AskPanel";
 import { useState } from "react";
 
-const TONE: Record<string, "accent" | "amber" | "neutral" | "danger"> = { running: "accent", waiting: "neutral", queued: "neutral", blocked: "amber", failed: "danger", done: "accent", cancelled: "neutral" };
-const DOT: Record<string, string> = { supervisor: "#2f6fe0", intake: "#2fa27a", research: "#8a52d6", planning: "#e08a2f", review: "#d6527a", decisions: "#d6527a" };
+const TONE: Record<string, "accent" | "amber" | "neutral" | "danger" | "ok"> = { running: "accent", waiting: "neutral", queued: "neutral", blocked: "amber", failed: "danger", done: "ok", cancelled: "neutral" };
+const DOT: Record<string, string> = { supervisor: "#3b82f6", intake: "#4fb286", research: "#38bdd0", planning: "#e0b25a", review: "#e0786d", decisions: "#e0786d" };
 const VIA: Record<string, string> = { "ask-text": "typed in Ask Jarvis", "ask-voice": "spoken to Jarvis", claude: "asked in Claude", schedule: "Jarvis's own schedule", api: "an API call" };
 const via = (from: string) => VIA[from] ?? from;
 export const fmtMs = (ms: number) => ms < 1000 ? "under 1 s" : ms < 60000 ? `${Math.round(ms / 1000)} s` : `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s`;

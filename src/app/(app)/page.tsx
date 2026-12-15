@@ -182,7 +182,7 @@ const FIX = [
   ["obsolete", "Obsolete course schedule resurfaces"], ["waiver", "Later announcement waives printing"],
 ];
 function FixtureMenu({ onPick }: { onPick: (n: string) => void }) {
-  return <div role="menu" className="absolute z-20 mt-1 w-72 rounded-xl border border-line bg-surface p-1 shadow-xl">{FIX.map(([k, l]) => <button key={k} role="menuitem" onClick={() => onPick(k)} className="w-full text-left px-3 py-2 rounded-lg text-[14px] hover:bg-surface2">{l}</button>)}</div>;
+  return <div role="menu" className="absolute z-20 bottom-full mb-1 w-72 rounded-xl border border-line sheet p-1 shadow-xl">{FIX.map(([k, l]) => <button key={k} role="menuitem" onClick={() => onPick(k)} className="w-full text-left px-3 py-2 rounded-lg text-[14px] hover:bg-surface2">{l}</button>)}</div>;
 }
 
 /** What Jarvis finished lately, one line each, so every result keeps a way back from Today. */

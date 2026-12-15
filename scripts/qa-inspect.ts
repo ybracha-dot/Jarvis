@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 
-const ROOT = process.cwd(); const SHOTS = path.join(ROOT, "docs", "screenshots", "qa"); const REPORT = path.join(ROOT, "docs", "qa", "inspect-report.md");
+const ROOT = process.cwd(); const TAG = process.env.QA_TAG ?? "qa"; const SHOTS = path.join(ROOT, "docs", "screenshots", TAG); const REPORT = path.join(ROOT, "docs", "qa", TAG === "qa" ? "inspect-report.md" : `${TAG}-inspect-report.md`);
 fs.mkdirSync(SHOTS, { recursive: true }); fs.mkdirSync(path.dirname(REPORT), { recursive: true });
 const PORT = Number(process.env.QA_PORT ?? 3191); const base = `http://127.0.0.1:${PORT}`;
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-qa-inspect-"));
@@ -88,6 +88,13 @@ async function main() {
     await scenes(browser, false, "result-draft", async (p) => { await p.goto(base + `/results/${res.id}`); await p.getByTestId("result-body").waitFor({ timeout: 30000 }); }, "draft with sources, one next action");
     await post("/assistant/message", { text: "Pick up where we left off on the garden swap and draft my follow-up.", via: "text" });
     for (let i = 0; i < 60; i++) { await sleep(600); const o = await get("/office"); if (o.jobs.some((j: any) => j.status === "blocked")) break; if (i === 59) console.log("   no blocked job; jobs:", JSON.stringify(o.jobs.map((j: any) => [j.area, j.status, j.title.slice(0, 40)]))); }
+    // the rest of the routes and the overlays, in the example workspace
+    await scenes(browser, false, "projects-list", async (p) => { await p.goto(base + "/projects"); await p.getByTestId("project-list").waitFor(); }, "project cards");
+    await scenes(browser, false, "memory", async (p) => { await p.goto(base + "/memory"); await p.getByTestId("memory-ask").fill("sponsor follow-up"); await p.getByTestId("memory-history").waitFor(); }, "current answer with its history");
+    await scenes(browser, false, "settings", async (p) => { await p.goto(base + "/settings"); await p.getByTestId("reach-card").waitFor(); }, "appearance, reach plan, schedule");
+    await scenes(browser, false, "connections", async (p) => { await p.goto(base + "/connections"); await p.getByTestId("sources-panel").waitFor(); }, "sources and connector");
+    await scenes(browser, false, "palette", async (p) => { await p.goto(base + "/"); await p.waitForTimeout(800); await p.keyboard.press("Control+k"); await p.getByRole("dialog", { name: "Command palette" }).waitFor(); }, "command palette over Today");
+    await scenes(browser, false, "today-example", async (p) => { await p.goto(base + "/"); await p.waitForTimeout(1200); }, "example workspace Today");
     await scenes(browser, false, "office-blocked", async (p, v) => { await p.goto(base + "/office"); await p.getByTestId("roster").waitFor(); const blocked = p.getByTestId("roster-job").filter({ has: p.locator('[data-status="blocked"]') }); void blocked; await p.locator('[data-testid="roster-job"][data-status="blocked"]').first().click(); await p.getByTestId("inspector").waitFor(); void v; }, "an agent stopped on a question, with its inspector open");
   } finally {
     await browser.close(); for (const pr of procs) { try { process.kill(-pr.pid!, "SIGTERM"); } catch { /* gone */ } }

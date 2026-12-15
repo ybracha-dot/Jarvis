@@ -37,14 +37,14 @@ export function ProjectShare({ id }: { id: string }) {
                 <ul className="space-y-2.5 mt-1">{d.sources.map((s: any) => (
                   <li key={s.id} className="rounded-xl border border-line p-3" data-testid="share-source">
                     <label className="flex items-start gap-2.5 text-[14.5px]"><input type="checkbox" className="mt-1 size-4 accent-[var(--color-accent)]" checked={s.shared || src.has(s.id)} disabled={s.shared || share.busy} onChange={() => toggle(src, s.id, setSrc)} aria-label={`Let Claude read ${s.label}`} data-testid="share-source-check" />
-                      <span className="min-w-0"><b className="font-medium">{s.label}</b> {s.shared ? <Badge tone="accent">shared</Badge> : <Badge>local-only</Badge>}<span className="block t-meta">{s.notes.map((n: any) => n.title).join(" · ")}</span></span></label>
+                      <span className="min-w-0"><b className="font-medium">{s.label}</b> {s.shared ? <Badge tone="ok">shared</Badge> : <Badge>local-only</Badge>}<span className="block t-meta">{s.notes.map((n: any) => n.title).join(" · ")}</span></span></label>
                     {s.alsoInSource.length > 0 && <p className="t-meta text-amber mt-1.5 pl-6" data-testid="share-collateral">This source also holds {s.alsoInSource.length} note{s.alsoInSource.length === 1 ? "" : "s"} from other projects ({s.alsoInSource.slice(0, 3).map((n: any) => n.title).join(", ")}). Sharing it shares those too.</p>}
                   </li>))}</ul></div>
               <div><p className="text-[14px] font-medium">Drafts and answers</p>
                 {d.results.length === 0 && <p className="t-meta">No result for this project yet.</p>}
                 <ul className="space-y-1.5 mt-1">{d.results.map((r: any) => (
                   <li key={r.id} data-testid="share-result"><label className={cx("flex items-start gap-2.5 text-[14.5px]", !r.canShare && "opacity-80")}><input type="checkbox" className="mt-1 size-4 accent-[var(--color-accent)]" checked={r.shared || res.has(r.id)} disabled={r.shared || !r.canShare || share.busy} onChange={() => toggle(res, r.id, setRes)} aria-label={`Let Claude open ${r.title}`} data-testid="share-result-check" />
-                    <span className="min-w-0"><b className="font-medium">{r.title}</b> <span className="t-meta">version {r.version}, every version</span>{r.shared && <> <Badge tone="accent">shared</Badge></>}{!r.canShare && !r.shared && <span className="block t-meta text-amber">Cannot be shared yet: {r.blockedBy.join(", ")} {r.blockedBy.length === 1 ? "is" : "are"} local-only.</span>}</span></label></li>))}</ul></div>
+                    <span className="min-w-0"><b className="font-medium">{r.title}</b> <span className="t-meta">version {r.version}, every version</span>{r.shared && <> <Badge tone="ok">shared</Badge></>}{!r.canShare && !r.shared && <span className="block t-meta text-amber">Cannot be shared yet: {r.blockedBy.join(", ")} {r.blockedBy.length === 1 ? "is" : "are"} local-only.</span>}</span></label></li>))}</ul></div>
             </div>
           </div>
         </div>

@@ -26,9 +26,9 @@ export function Card({ className, children, ...p }: React.HTMLAttributes<HTMLDiv
 export function SectionTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return <div className="flex items-center justify-between mb-2"><h2 className="text-[12px] uppercase tracking-[0.12em] text-muted font-medium">{children}</h2>{right}</div>;
 }
-export function Badge({ tone = "neutral", children, className, ...rest }: { tone?: "neutral" | "accent" | "amber" | "danger"; children: React.ReactNode; className?: string } & React.HTMLAttributes<HTMLSpanElement>) {
-  return <span {...rest} className={clsx("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium border", className,
-    tone === "neutral" && "border-line text-muted", tone === "accent" && "border-accent-dim text-accent bg-accent-soft", tone === "amber" && "border-amber-dim text-amber bg-amber-soft", tone === "danger" && "border-danger-line text-danger bg-danger-soft")}>{children}</span>;
+export function Badge({ tone = "neutral", children, className, ...rest }: { tone?: "neutral" | "accent" | "amber" | "danger" | "ok"; children: React.ReactNode; className?: string } & React.HTMLAttributes<HTMLSpanElement>) {
+  return <span {...rest} className={clsx("inline-flex items-center gap-1 self-start whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-medium border", className,
+    tone === "neutral" && "border-line text-muted", tone === "accent" && "border-accent-dim text-accent bg-accent-soft", tone === "ok" && "border-ok-dim text-ok bg-ok-soft", tone === "amber" && "border-amber-dim text-amber bg-amber-soft", tone === "danger" && "border-danger-line text-danger bg-danger-soft")}>{children}</span>;
 }
 export const Mono = ({ children, className, ...rest }: { children?: React.ReactNode; className?: string } & React.HTMLAttributes<HTMLSpanElement>) => <span {...rest} className={clsx("mono", className)}>{children}</span>;
 
@@ -73,7 +73,7 @@ export function Drawer({ title, subtitle, onClose, children, wide, footer }: { t
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="overlay absolute inset-0 bg-black/60" onClick={onClose} aria-hidden />
       <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}
-        className={clsx("drawer relative h-dvh bg-surface border-l border-line flex flex-col w-full outline-none", wide ? "max-w-[640px]" : "max-w-[520px]")}>
+        className={clsx("drawer sheet relative h-dvh bg-surface border-l border-line flex flex-col w-full outline-none", wide ? "max-w-[640px]" : "max-w-[520px]")}>
         <header className="flex items-start gap-3 px-5 pt-4 pb-3 border-b border-line">
           <div className="min-w-0 flex-1"><h2 className="text-base font-semibold leading-snug break-words">{title}</h2>{subtitle && <div className="text-[14px] text-muted mt-0.5">{subtitle}</div>}</div>
           <button onClick={onClose} aria-label="Close" className="p-1.5 rounded-md text-muted hover:text-fg hover:bg-surface2"><X className="size-4" /></button>

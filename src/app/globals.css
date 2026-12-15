@@ -2,44 +2,62 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-/* Semantic tokens. Components never name a colour: they say bg, surface, line, fg, muted, accent, amber, danger and their soft/on variants.
-   Light is the default; dark follows the OS unless the user chose (Settings > Appearance), which is stored in localStorage and applied before paint (layout.tsx). */
+/* Semantic tokens. Components never name a colour: they say bg, surface, line, fg, muted, accent, ok, amber, danger and their soft/on variants.
+   The look is blue glass: a deep midnight canvas with soft ambient light, translucent blue-grey panels with a hairline border and a blur, brighter blue only where
+   you act (selection, primary actions, active charts) and cyan as the highlight. The hex tokens are the OPAQUE values every contrast check is computed on; the glass
+   a panel is drawn with is derived from them (--glass-*) and is always tinted enough that the text on it keeps its ratio.
+   Light (an icy, powder-blue day theme) is the default; midnight follows the OS unless the user chose (Settings > Appearance), stored in localStorage and applied before paint (layout.tsx). */
 :root {
   color-scheme: light;
-  --bg: #f6f3ee; --surface: #ffffff; --surface2: #f1eee8; --surface3: #e8e4dc; --line: #e2ded5; --line-strong: #c9c4b8;
-  --fg: #1c1e22; --muted: #596070;
-  --accent: #0b57d0; --accent-soft: #e8f0fd; --accent-dim: #b9cff4; --on-accent: #ffffff;
-  --amber: #8a5000; --amber-soft: #fff4dc; --amber-dim: #e8c27a; --amber-solid: #f2b042; --on-amber: #231600;
-  --danger: #b3261e; --danger-soft: #fdecea; --danger-line: #efb6b1;
-  --shadow-lift: 0 1px 2px rgb(30 25 15 / .06), 0 8px 24px -8px rgb(30 25 15 / .16);
-  --metal-hi: 0 0; --glass: rgb(252 250 247 / .98);
-  --orb-bg: #ffffff;
+  --bg: #e8f0fb; --surface: #ffffff; --surface2: #edf3fc; --surface3: #dfe9f7; --line: #cbd9ee; --line-strong: #a9bfdf;
+  --fg: #0c1a33; --muted: #44587a;
+  --accent: #1250c9; --accent-soft: #e4eeff; --accent-dim: #a9c6f5; --on-accent: #ffffff;
+  --cyan: #066478; --cyan-soft: #def4f9;
+  --ok: #186b43; --ok-soft: #e0f3e9; --ok-dim: #9bd2b4;
+  --amber: #7b4a00; --amber-soft: #fff3d6; --amber-dim: #e4c27a; --amber-solid: #f0b84a; --on-amber: #231600;
+  --danger: #a8322a; --danger-soft: #fdeceb; --danger-line: #eab4af;
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / .8) inset, 0 1px 2px rgb(20 50 110 / .08), 0 12px 32px -12px rgb(20 50 110 / .28);
+  --metal-hi: 0 0; --glass: rgb(244 249 255 / .9); --orb-bg: #ffffff;
+  --glass-1: color-mix(in srgb, var(--surface) 72%, transparent); --glass-2: color-mix(in srgb, var(--surface2) 66%, transparent); --glass-3: color-mix(in srgb, var(--surface3) 74%, transparent);
+  --line-a: rgb(40 90 170 / .20); --line-strong-a: rgb(40 90 170 / .38); --sheet: color-mix(in srgb, var(--surface) 95%, transparent); --float: rgb(246 250 255 / .97);
+  --ambient: radial-gradient(1100px 620px at 10% -8%, rgb(86 150 255 / .30), transparent 62%), radial-gradient(900px 560px at 100% 4%, rgb(90 220 240 / .22), transparent 58%), linear-gradient(180deg, #eaf2fc 0%, #dde9f8 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1114; --surface: #17191d; --surface2: #1e2126; --surface3: #272b31; --line: #2b2f36; --line-strong: #3d434c;
-    --fg: #f2f1ee; --muted: #a4abb6;
-    --accent: #7cb2ff; --accent-soft: #14233d; --accent-dim: #28477a; --on-accent: #06152e;
-    --amber: #f3b24b; --amber-soft: #261e0e; --amber-dim: #5a431a; --amber-solid: #f3b24b; --on-amber: #231600;
-    --danger: #f2887e; --danger-soft: #2a1614; --danger-line: #6b2b25;
-    --shadow-lift: 0 1px 2px rgb(0 0 0 / .5), 0 10px 28px -10px rgb(0 0 0 / .7);
-    --metal-hi: 1 1; --glass: rgb(23 25 29 / .98); --orb-bg: #0f1114;
+    --bg: #060d1b; --surface: #0f1b33; --surface2: #152641; --surface3: #1c3050; --line: #223a60; --line-strong: #35557f;
+    --fg: #eaf2ff; --muted: #9fb4d4;
+    --accent: #62adff; --accent-soft: #11284c; --accent-dim: #2b5d9e; --on-accent: #04122b;
+    --cyan: #5fe0f2; --cyan-soft: #0d2f3a;
+    --ok: #86cfab; --ok-soft: #10301f; --ok-dim: #2c6a49;
+    --amber: #f0c36b; --amber-soft: #2b2312; --amber-dim: #6b5320; --amber-solid: #e9b95a; --on-amber: #1f1600;
+    --danger: #f29a8f; --danger-soft: #2e1b21; --danger-line: #7d424a;
+    --shadow-lift: 0 1px 0 rgb(255 255 255 / .06) inset, 0 14px 40px -14px rgb(0 6 24 / .85);
+    --metal-hi: 1 1; --glass: rgb(10 20 40 / .9); --orb-bg: #060d1b;
+    --glass-1: color-mix(in srgb, var(--surface) 62%, transparent); --glass-2: color-mix(in srgb, var(--surface2) 58%, transparent); --glass-3: color-mix(in srgb, var(--surface3) 68%, transparent);
+    --line-a: rgb(130 180 255 / .16); --line-strong-a: rgb(140 190 255 / .30); --sheet: color-mix(in srgb, var(--surface) 95%, transparent); --float: rgb(8 18 38 / .97);
+    --ambient: radial-gradient(1100px 640px at 8% -10%, rgb(48 122 255 / .26), transparent 62%), radial-gradient(900px 560px at 100% 0%, rgb(40 200 230 / .13), transparent 58%), radial-gradient(1200px 700px at 50% 120%, rgb(30 70 160 / .22), transparent 60%), linear-gradient(180deg, #071226 0%, #050b18 100%);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1114; --surface: #17191d; --surface2: #1e2126; --surface3: #272b31; --line: #2b2f36; --line-strong: #3d434c;
-  --fg: #f2f1ee; --muted: #a4abb6;
-  --accent: #7cb2ff; --accent-soft: #14233d; --accent-dim: #28477a; --on-accent: #06152e;
-  --amber: #f3b24b; --amber-soft: #261e0e; --amber-dim: #5a431a; --amber-solid: #f3b24b; --on-amber: #231600;
-  --danger: #f2887e; --danger-soft: #2a1614; --danger-line: #6b2b25;
-  --shadow-lift: 0 1px 2px rgb(0 0 0 / .5), 0 10px 28px -10px rgb(0 0 0 / .7);
-  --metal-hi: 1 1; --glass: rgb(23 25 29 / .98); --orb-bg: #0f1114;
+  --bg: #060d1b; --surface: #0f1b33; --surface2: #152641; --surface3: #1c3050; --line: #223a60; --line-strong: #35557f;
+  --fg: #eaf2ff; --muted: #9fb4d4;
+  --accent: #62adff; --accent-soft: #11284c; --accent-dim: #2b5d9e; --on-accent: #04122b;
+  --cyan: #5fe0f2; --cyan-soft: #0d2f3a;
+  --ok: #86cfab; --ok-soft: #10301f; --ok-dim: #2c6a49;
+  --amber: #f0c36b; --amber-soft: #2b2312; --amber-dim: #6b5320; --amber-solid: #e9b95a; --on-amber: #1f1600;
+  --danger: #f29a8f; --danger-soft: #2e1b21; --danger-line: #7d424a;
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / .06) inset, 0 14px 40px -14px rgb(0 6 24 / .85);
+  --metal-hi: 1 1; --glass: rgb(10 20 40 / .9); --orb-bg: #060d1b;
+  --glass-1: color-mix(in srgb, var(--surface) 62%, transparent); --glass-2: color-mix(in srgb, var(--surface2) 58%, transparent); --glass-3: color-mix(in srgb, var(--surface3) 68%, transparent);
+  --line-a: rgb(130 180 255 / .16); --line-strong-a: rgb(140 190 255 / .30); --sheet: color-mix(in srgb, var(--surface) 95%, transparent); --float: rgb(8 18 38 / .97);
+  --ambient: radial-gradient(1100px 640px at 8% -10%, rgb(48 122 255 / .26), transparent 62%), radial-gradient(900px 560px at 100% 0%, rgb(40 200 230 / .13), transparent 58%), radial-gradient(1200px 700px at 50% 120%, rgb(30 70 160 / .22), transparent 60%), linear-gradient(180deg, #071226 0%, #050b18 100%);
 }
 @theme inline {
-  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface2: var(--surface2); --color-surface3: var(--surface3); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-bg: var(--bg); --color-surface: var(--glass-1); --color-surface2: var(--glass-2); --color-surface3: var(--glass-3); --color-line: var(--line-a); --color-line-strong: var(--line-strong-a);
   --color-fg: var(--fg); --color-muted: var(--muted); --color-accent: var(--accent); --color-accent-soft: var(--accent-soft); --color-accent-dim: var(--accent-dim); --color-on-accent: var(--on-accent);
+  --color-cyan: var(--cyan); --color-cyan-soft: var(--cyan-soft); --color-ok: var(--ok); --color-ok-soft: var(--ok-soft); --color-ok-dim: var(--ok-dim);
   --color-amber: var(--amber); --color-amber-soft: var(--amber-soft); --color-amber-dim: var(--amber-dim); --color-amber-solid: var(--amber-solid); --color-on-amber: var(--on-amber);
   --color-danger: var(--danger); --color-danger-soft: var(--danger-soft); --color-danger-line: var(--danger-line);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif;
@@ -47,7 +65,21 @@
   --shadow-lift: var(--shadow-lift);
 }
 
-body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* The canvas: midnight (or powder blue) with soft ambient light that stays put while the page scrolls. */
+body { background: var(--bg); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ambient); pointer-events: none; }
+/* Glass: every card, row and panel is a translucent blue-grey layer with a fine border and a light blur. Nested glass is not re-blurred. */
+.bg-surface { backdrop-filter: blur(16px) saturate(150%); }
+.bg-surface .bg-surface { backdrop-filter: none; }
+@supports not (backdrop-filter: blur(1px)) { .bg-surface { background-color: var(--surface); } .bg-surface2 { background-color: var(--surface2); } }
+/* Things that float over content (drawers, menus, the palette, the phone sheet) are nearly solid so nothing behind them competes with their text. */
+.sheet { background: var(--sheet) !important; backdrop-filter: blur(28px) saturate(160%); }
+.rail { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(22px) saturate(150%); }
+button, a, summary, input, select, textarea { transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease; }
+a.bg-surface:hover, button.bg-surface:hover { border-color: var(--line-strong-a); }
+.nav-glow { box-shadow: 0 0 0 1px var(--line-strong-a), 0 0 22px -4px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+body { color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 /* Type scale: page title 34-40, lead 22-28, body 16-17, metadata 13-14. Times use tabular numerals. */
 .t-title { font-size: clamp(34px, 4.2vw, 40px); line-height: 1.08; font-weight: 650; letter-spacing: -0.025em; }
 .t-lead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
@@ -56,7 +88,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .tnum { font-variant-numeric: tabular-nums; }
 .lift { box-shadow: var(--shadow-lift); }
 /* Floating controls (the composer, the phone tab bar and header) sit on an opaque surface so nothing behind them competes with their text. */
-.glass { background: var(--color-surface); }
+.glass { background: var(--float); backdrop-filter: blur(24px) saturate(160%); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
 .touch { min-height: 44px; min-width: 44px; }
 @media (min-width: 768px) and (pointer: fine) { .touch { min-height: 36px; min-width: 36px; } }
@@ -69,7 +101,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 @media (prefers-reduced-motion: reduce) { .reveal { transition: none; } .settle { animation: none; } }
 ::selection { background: var(--color-accent-dim); }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.scroll-thin { scrollbar-width: thin; scrollbar-color: #2a3038 transparent; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 
 /* Faint orbital motif on the active Jarvis control. */
 .orbit { position: relative; }
@@ -90,7 +122,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 @media (prefers-reduced-motion: reduce) { .office-char { transition: none; } }
 
 /* Office scene */
-:root { --signal: #67d4ff; }
+:root { --signal: #67d4ff; }  /* the cyan of an assignment line in the Office */
 .oc-walk .oc-legL { animation: oc-stepL .32s steps(2, jump-none) infinite; transform-box: fill-box; }
 .oc-walk .oc-legR { animation: oc-stepR .32s steps(2, jump-none) infinite; transform-box: fill-box; }
 .oc-walk .oc-body { animation: oc-bob .32s steps(2, jump-none) infinite; }

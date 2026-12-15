@@ -10,7 +10,7 @@ import { Inspector, doingNow } from "@/components/OfficeInspector";
 import { useDrawerParams } from "@/components/Shell";
 
 const TAMID = "Remember for Jarvis: I owe the TAMID team three pitch angles by Thursday.";
-const TONE: Record<string, "accent" | "amber" | "neutral" | "danger"> = { running: "accent", waiting: "neutral", queued: "neutral", blocked: "amber", failed: "danger", done: "accent", cancelled: "neutral" };
+const TONE: Record<string, "accent" | "amber" | "neutral" | "danger" | "ok"> = { running: "accent", waiting: "neutral", queued: "neutral", blocked: "amber", failed: "danger", done: "ok", cancelled: "neutral" };
 const ago = (ms: number) => (ms < 1500 ? "just now" : ms < 60000 ? `${Math.round(ms / 1000)} s ago` : `${Math.round(ms / 60000)} min ago`);
 
 export default function OfficePage() { return <Suspense fallback={<Spinner />}><Office /></Suspense>; }
@@ -58,7 +58,7 @@ function Office() {
 
       <div className={cx("grid gap-5", selected ? "xl:grid-cols-[minmax(0,1fr)_380px]" : "")}>
         <div className="space-y-5 min-w-0">
-          <div className="hidden sm:block mx-auto w-full rounded-2xl overflow-hidden border border-line bg-[#13244d] lift aspect-[3/2] md:max-w-[max(34rem,calc((100dvh-17.5rem)*1.5))]" data-testid="room-frame">
+          <div className="hidden sm:block mx-auto w-full rounded-2xl overflow-hidden border border-line bg-[#081326] lift aspect-[3/2] md:max-w-[max(34rem,calc((100dvh-17.5rem)*1.5))]" data-testid="room-frame">
             <OfficeScene jobs={jobs as OfficeJob[]} pendingDecisions={o.decisions} selected={selected?.id ?? null} onSelect={pick} onOpenDecision={(id) => open("decision", id)} />
           </div>
           {synthetic && <Notice>Source events here are synthetic fixtures. The workers handling them are real, and they act only on this example workspace.</Notice>}

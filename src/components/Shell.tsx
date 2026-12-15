@@ -88,7 +88,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh md:flex">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:rounded-md focus:bg-accent focus:text-on-accent focus:px-3 focus:py-2">Skip to content</a>
 
-      <aside className="hidden md:flex w-[216px] shrink-0 flex-col sticky top-0 h-dvh border-r border-line px-3 pt-5 pb-4 bg-bg" aria-label="Sidebar">
+      <aside className="hidden md:flex w-[216px] shrink-0 flex-col sticky top-0 h-dvh border-r border-line px-3 pt-5 pb-4 rail" aria-label="Sidebar">
         <Link href="/" aria-label="Jarvis home" className="flex items-center gap-2.5 px-2 mb-6"><Orb size={34} /><span className="text-[20px] font-semibold tracking-tight">Jarvis</span></Link>
         <nav aria-label="Main" className="space-y-0.5">
           {NAV.map((n) => <SideLink key={n.href} {...n} active={active(n.href)} badge={n.href === "/" ? pending : 0} />)}
@@ -139,7 +139,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       </nav>}
       {more && <div className="md:hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="More">
         <div className="absolute inset-0 bg-black/50 overlay" onClick={() => closeMore(moreBtnMobile)} />
-        <div className="absolute bottom-0 inset-x-0 bg-surface border-t border-line rounded-t-2xl p-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] max-h-[80dvh] overflow-y-auto lift drawer">
+        <div className="absolute bottom-0 inset-x-0 sheet bg-surface border-t border-line rounded-t-2xl p-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] max-h-[80dvh] overflow-y-auto lift drawer">
           <div className="grid grid-cols-2 gap-2">
             <button onClick={() => { setMore(false); open("capture"); }} data-testid="mobile-capture" className="touch flex items-center gap-2 rounded-lg border border-line bg-surface2 px-3 py-3 text-[15px] col-span-2 font-medium"><Plus className="size-4" aria-hidden />Capture a promise or note</button>
             {MORE.map((n) => <Link key={n.href} href={n.href} onClick={() => setMore(false)} className="touch flex items-center gap-2 rounded-lg border border-line bg-surface2 px-3 py-3 text-[15px]"><n.icon className="size-4 text-muted" aria-hidden />{n.label}</Link>)}
@@ -173,7 +173,7 @@ function RunBadge({ demo }: { demo: boolean }) {
 }
 function SideLink({ href, label, icon: Icon, active, badge }: { href: string; label: string; icon: any; active: boolean; badge?: number }) {
   return (
-    <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} className={cx("relative touch flex items-center gap-3 rounded-lg px-3 min-h-10 text-[15.5px] transition-colors", active ? "bg-surface text-fg font-semibold lift" : "text-muted hover:text-fg hover:bg-surface2")}>
+    <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} className={cx("relative touch flex items-center gap-3 rounded-lg px-3 min-h-10 text-[15.5px] transition-colors", active ? "bg-surface text-fg font-semibold lift nav-glow" : "text-muted hover:text-fg hover:bg-surface2")}>
       <Icon className={cx("size-[18px]", active && "text-accent")} aria-hidden />{label}
       {!!badge && <span className="ml-auto min-w-5 h-5 px-1 rounded-full bg-amber-solid text-[12px] font-semibold text-on-amber grid place-items-center">{badge}</span>}
     </Link>
@@ -188,7 +188,7 @@ function MobTab({ href, label, icon: Icon, active, badge }: { href: string; labe
   );
 }
 function MoreMenu({ className, onPick }: { className?: string; onPick?: () => void }) {
-  return <div className={cx("z-50 w-60 rounded-xl border border-line bg-surface p-1 lift", className)}>{MORE.map((m) => <Link key={m.href} href={m.href} onClick={onPick} className="touch flex items-center gap-2 px-3 py-2 rounded-lg text-[15px] hover:bg-surface2"><m.icon className="size-4 text-muted" aria-hidden />{m.label}</Link>)}</div>;
+  return <div className={cx("z-50 w-60 rounded-xl border border-line sheet bg-surface p-1 lift", className)}>{MORE.map((m) => <Link key={m.href} href={m.href} onClick={onPick} className="touch flex items-center gap-2 px-3 py-2 rounded-lg text-[15px] hover:bg-surface2"><m.icon className="size-4 text-muted" aria-hidden />{m.label}</Link>)}</div>;
 }
 
 function CaptureDrawer({ onClose }: { onClose: () => void }) {
@@ -263,7 +263,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center pt-[12vh] px-3" role="dialog" aria-modal="true" aria-label="Command palette">
       <div className="absolute inset-0 bg-black/60 overlay" onClick={onClose} />
-      <div className="relative w-full max-w-xl rounded-2xl border border-line bg-surface shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-xl rounded-2xl border border-line sheet bg-surface shadow-2xl overflow-hidden">
         <input ref={ref} value={q} onChange={(e) => { setQ(e.target.value); setSel(0); setTouched(false); setReply(null); }} placeholder="Go to a page, run an action, or type a command"
           aria-label="Command"
           onKeyDown={(e) => {
